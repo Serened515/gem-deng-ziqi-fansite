@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G.E.M. 邓紫棋 | 棋士应援站</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Orbitron:wght@400;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple-900: #1A0A2E;
+  --purple-800: #2D1B4E;
+  --purple-700: #4C1D95;
+  --purple-600: #6D28D9;
+  --purple-500: #7C3AED;
+  --purple-400: #8B5CF6;
+  --purple-300: #A78BFA;
+  --purple-200: #C084FC;
+  --purple-100: #DDD6FE;
+  --gold: #D4AF37;
+  --gold-light: #F0D060;
+  --bg-deep: #06060E;
+  --bg-dark: #0E0E1A;
+  --bg-card: #141428;
+  --bg-card-hover: #1C1C38;
+  --text-primary: #F8F8FF;
+  --text-secondary: #C8C8D4;
+  --text-muted: #9090A8;
+  --glass: rgba(124, 58, 237, 0.08);
+  --glass-border: rgba(124, 58, 237, 0.18);
+  --glow-purple: 0 0 30px rgba(139, 92, 246, 0.4);
+  --glow-strong: 0 0 60px rgba(124, 58, 237, 0.6);
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--purple-600) var(--bg-deep); }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--purple-600); border-radius: 3px; }
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Starfield Background ─── */
+#starfield {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0;
+}
+
+/* ─── Cursor Spotlight ─── */
+#cursor-spotlight {
+  position: fixed; pointer-events: none; z-index: 9999;
+  width: 350px; height: 350px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.10) 0%, rgba(124, 58, 237, 0.04) 35%, transparent 70%);
+  transform: translate(-50%, -50%);
+  will-change: left, top;
+  transition: width 0.5s ease, height 0.5s ease, background 0.5s ease;
+}
+#cursor-spotlight.on-interactive {
+  width: 140px; height: 140px;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.20) 0%, rgba(139, 92, 246, 0.10) 40%, transparent 70%);
+}
+
+/* ─── Cursor Trail Particles ─── */
+.cursor-particle {
+  position: fixed; pointer-events: none; z-index: 9998;
+  border-radius: 50%;
+  background: var(--purple-400);
+  box-shadow: 0 0 6px var(--purple-400), 0 0 14px var(--purple-500);
+  animation: particleFade 1s ease-out forwards;
+}
+@keyframes particleFade {
+  0% { opacity: 0.7; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); }
+}
+
+/* ─── Navigation ─── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 16px 0;
+  transition: all var(--transition);
+  backdrop-filter: blur(0px);
+}
+.nav.scrolled {
+  background: rgba(10, 10, 20, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(124, 58, 237, 0.15);
+  padding: 10px 0;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+.nav-inner {
+  max-width: 1280px; margin: 0 auto; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.6rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--purple-300), var(--purple-500), var(--purple-200));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+  transition: all var(--transition);
+}
+.nav-logo:hover { filter: brightness(1.3); transform: scale(1.05); }
+.nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+.nav-links a {
+  color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;
+  font-weight: 500; letter-spacing: 0.5px;
+  transition: all var(--transition); position: relative;
+  padding: 6px 0;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+  background: var(--purple-400); transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--text-primary); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: linear-gradient(135deg, var(--purple-600), var(--purple-500));
+  padding: 10px 24px !important; border-radius: 50px;
+  color: #fff !important; font-weight: 600 !important;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+  transition: all var(--transition) !important;
+}
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(124, 58, 237, 0.6) !important;
+}
+.nav-cta::after { display: none !important; }
+
+.menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+.menu-toggle span { display: block; width: 24px; height: 2px; background: var(--text-primary); margin: 5px 0; transition: var(--transition); border-radius: 2px; }
+
+/* ─── Hero ─── */
+.hero {
+  position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 120px 32px 80px; z-index: 1; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(124, 58, 237, 0.12) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 40%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 80%, rgba(192, 132, 252, 0.06) 0%, transparent 40%);
+  animation: heroBgFloat 20s ease-in-out infinite;
+}
+@keyframes heroBgFloat {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(2%, -1%) rotate(1deg); }
+  66% { transform: translate(-1%, 2%) rotate(-1deg); }
+}
+.hero-content { position: relative; z-index: 1; text-align: center; max-width: 900px; }
+.hero-badge {
+  display: inline-block; padding: 8px 20px; border-radius: 50px;
+  border: 1px solid rgba(192, 132, 252, 0.3);
+  background: rgba(124, 58, 237, 0.1);
+  font-size: 0.85rem; color: var(--purple-200); letter-spacing: 3px;
+  margin-bottom: 24px; animation: fadeInUp 0.8s ease-out;
+}
+.hero-name {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: clamp(3rem, 8vw, 7rem); font-weight: 900; line-height: 1.1;
+  background: linear-gradient(135deg, #E8D5FF 0%, #C084FC 25%, #A78BFA 50%, #8B5CF6 75%, #DDD6FE 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: shimmer 4s ease-in-out infinite, fadeInUp 0.8s ease-out 0.1s both;
+  margin-bottom: 8px;
+}
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.hero-subtitle {
+  font-family: 'Orbitron', sans-serif; font-size: 1.4rem; font-weight: 400;
+  color: var(--purple-300); letter-spacing: 6px;
+  margin-bottom: 16px; animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+.hero-tagline {
+  font-size: 1.15rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 40px;
+  animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+.hero-stats {
+  display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+.hero-stat { text-align: center; }
+.hero-stat-num {
+  font-family: 'Orbitron', sans-serif; font-size: 2.4rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-stat-label { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 1px; margin-top: 4px; }
+
+/* ─── Hero Equalizer ─── */
+.hero-eq {
+  display: flex; gap: 4px; justify-content: center; margin-bottom: 40px;
+  animation: fadeInUp 0.8s ease-out 0.25s both;
+}
+.hero-eq .bar {
+  width: 5px; border-radius: 3px;
+  background: linear-gradient(180deg, var(--purple-200), var(--purple-600));
+  animation: eqAnim 1.2s ease-in-out infinite;
+}
+.hero-eq .bar:nth-child(1) { height: 20px; animation-delay: 0s; }
+.hero-eq .bar:nth-child(2) { height: 40px; animation-delay: 0.1s; }
+.hero-eq .bar:nth-child(3) { height: 25px; animation-delay: 0.2s; }
+.hero-eq .bar:nth-child(4) { height: 55px; animation-delay: 0.3s; }
+.hero-eq .bar:nth-child(5) { height: 35px; animation-delay: 0.4s; }
+.hero-eq .bar:nth-child(6) { height: 50px; animation-delay: 0.5s; }
+.hero-eq .bar:nth-child(7) { height: 30px; animation-delay: 0.6s; }
+.hero-eq .bar:nth-child(8) { height: 45px; animation-delay: 0.7s; }
+.hero-eq .bar:nth-child(9) { height: 22px; animation-delay: 0.8s; }
+.hero-eq .bar:nth-child(10){ height: 48px; animation-delay: 0.9s; }
+@keyframes eqAnim {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.3); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scroll-indicator {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  animation: fadeInUp 0.8s ease-out 0.6s both, bounce 2s ease-in-out infinite;
+  cursor: pointer;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+.scroll-indicator span { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 2px; }
+.scroll-indicator svg { width: 24px; height: 24px; stroke: var(--purple-400); }
+
+/* ─── Section Common ─── */
+.section { position: relative; z-index: 1; padding: 100px 32px; }
+.section-inner { max-width: 1280px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 64px; }
+.section-label {
+  display: inline-block; font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem; letter-spacing: 4px; color: var(--purple-300);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900;
+  background: linear-gradient(135deg, #fff, var(--purple-200));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 16px;
+}
+.section-desc { color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 0.95rem; }
+
+/* ─── Bio Section ─── */
+.bio-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;
+}
+.bio-visual {
+  position: sticky; top: 120px;
+}
+.bio-img-wrapper {
+  position: relative; border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--glow-purple);
+}
+.bio-img-wrapper::before {
+  content: ''; position: absolute; inset: -2px; border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--purple-500), var(--purple-200), var(--purple-600));
+  z-index: -1; animation: borderGlow 3s ease-in-out infinite;
+}
+@keyframes borderGlow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+.bio-img {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block;
+  border-radius: var(--radius-lg);
+}
+.bio-img-fallback {
+  width: 100%; aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--purple-800), var(--purple-700), var(--bg-card));
+  border-radius: var(--radius-lg);
+  flex-direction: column; gap: 16px;
+}
+.bio-img-fallback .gem-icon {
+  font-family: 'Orbitron', sans-serif; font-size: 5rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--purple-200), var(--purple-500));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.bio-info { display: flex; flex-direction: column; gap: 32px; }
+.bio-card {
+  background: var(--bg-card); border: 1px solid var(--glass-border);
+  border-radius: var(--radius); padding: 28px;
+  transition: all var(--transition);
+}
+.bio-card:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(124, 58, 237, 0.3);
+  box-shadow: 0 8px 40px rgba(124, 58, 237, 0.1);
+  transform: translateY(-2px);
+}
+.bio-card h3 {
+  font-size: 1.2rem; font-weight: 700; margin-bottom: 12px;
+  color: var(--purple-200); display: flex; align-items: center; gap: 10px;
+}
+.bio-card h3 .icon-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--purple-400); box-shadow: 0 0 12px var(--purple-500);
+}
+.bio-card p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.8; }
+.bio-table { width: 100%; border-collapse: collapse; }
+.bio-table td { padding: 10px 0; border-bottom: 1px solid rgba(124, 58, 237, 0.1); font-size: 0.88rem; }
+.bio-table td:first-child { color: var(--purple-300); font-weight: 500; width: 110px; white-space: nowrap; }
+.bio-table td:last-child { color: var(--text-secondary); }
+
+/* ─── Timeline ─── */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before {
+  content: ''; position: absolute; left: 8px; top: 0; bottom: 0;
+  width: 2px; background: linear-gradient(180deg, var(--purple-600), var(--purple-300), var(--purple-600));
+}
+.timeline-item { position: relative; margin-bottom: 28px; padding-left: 28px; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -2px; top: 8px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--purple-400); box-shadow: 0 0 16px var(--purple-500);
+}
+.timeline-year {
+  font-family: 'Orbitron', sans-serif; font-size: 0.75rem; color: var(--purple-300);
+  letter-spacing: 2px; margin-bottom: 4px;
+}
+.timeline-text { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.7; }
+
+/* ─── Albums Grid ─── */
+.albums-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+.album-card {
+  background: var(--bg-card); border: 1px solid var(--glass-border);
+  border-radius: var(--radius); overflow: hidden; cursor: pointer;
+  transition: all var(--transition); position: relative;
+}
+.album-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(124, 58, 237, 0.25);
+  border-color: rgba(139, 92, 246, 0.4);
+}
+.album-card-img-wrap { position: relative; overflow: hidden; aspect-ratio: 1; }
+.album-card-img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.album-card:hover .album-card-img { transform: scale(1.08); }
+.album-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(26, 10, 46, 0.9) 100%);
+  display: flex; align-items: flex-end; padding: 20px;
+  opacity: 0; transition: opacity var(--transition);
+}
+.album-card:hover .album-card-overlay { opacity: 1; }
+.album-card-overlay span {
+  color: #fff; font-size: 0.85rem; font-weight: 500;
+  display: flex; align-items: center; gap: 6px;
+}
+.album-card-info { padding: 16px; }
+.album-card-info h3 {
+  font-size: 0.95rem; font-weight: 700; color: var(--text-primary);
+  margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.album-card-info .year {
+  font-size: 0.78rem; color: var(--purple-300);
+  font-family: 'Orbitron', sans-serif;
+}
+.album-card-info .type-tag {
+  display: inline-block; padding: 2px 10px; border-radius: 50px;
+  font-size: 0.7rem; margin-top: 6px;
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  color: var(--purple-300);
+}
+
+/* ─── Album Detail Modal ─── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(6, 6, 14, 0.92); backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center; padding: 32px;
+  opacity: 0; visibility: hidden; transition: all 0.4s ease;
+}
+.modal-overlay.active { opacity: 1; visibility: visible; }
+.modal {
+  background: var(--bg-card); border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg); max-width: 720px; width: 100%; max-height: 85vh;
+  overflow-y: auto; position: relative;
+  box-shadow: 0 40px 120px rgba(0,0,0,0.8), var(--glow-purple);
+  transform: translateY(30px) scale(0.95);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.modal-overlay.active .modal { transform: translateY(0) scale(1); }
+.modal-close {
+  position: sticky; top: 16px; float: right; z-index: 10;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(124, 58, 237, 0.2); border: 1px solid rgba(124, 58, 237, 0.3);
+  color: #fff; cursor: pointer; font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+  margin-right: 16px;
+}
+.modal-close:hover { background: rgba(124, 58, 237, 0.4); }
+.modal-header-img {
+  width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.modal-body { padding: 32px; }
+.modal-body h2 { font-size: 1.8rem; font-weight: 900; margin-bottom: 8px; }
+.modal-body .modal-year {
+  font-family: 'Orbitron', sans-serif; color: var(--purple-300); font-size: 0.85rem; margin-bottom: 20px;
+}
+.modal-body .modal-desc { color: var(--text-secondary); line-height: 1.9; margin-bottom: 24px; }
+
+/* ─── Track List (Clickable) ─── */
+.modal-body .track-list { list-style: none; }
+.modal-body .track-list li {
+  padding: 11px 14px 11px 30px; border-bottom: 1px solid rgba(124, 58, 237, 0.08);
+  color: var(--text-secondary); font-size: 0.9rem;
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer; transition: all var(--transition);
+  border-radius: var(--radius-sm); position: relative;
+}
+.modal-body .track-list li:hover {
+  background: rgba(124, 58, 237, 0.12);
+  color: var(--text-primary);
+  padding-left: 36px;
+}
+.modal-body .track-list li::before {
+  content: '▶'; color: var(--purple-500); font-size: 0.5rem;
+  transition: all var(--transition); position: absolute; left: 12px; top: 50%;
+  transform: translateY(-50%);
+}
+.modal-body .track-list li:hover::before { color: var(--purple-200); left: 14px; }
+.modal-body .track-list li.playing {
+  background: rgba(124, 58, 237, 0.2);
+  color: var(--purple-100);
+  border-color: rgba(139, 92, 246, 0.3);
+}
+.modal-body .track-list li.playing::before {
+  content: '♪'; color: var(--purple-200);
+  animation: notePulse 0.6s ease-in-out infinite;
+}
+@keyframes notePulse {
+  0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
+  50% { opacity: 0.3; transform: translateY(-50%) scale(1.4); }
+}
+.modal-body .track-list li .track-hint {
+  margin-left: auto; font-size: 0.65rem; color: var(--text-muted);
+  opacity: 0; transition: opacity var(--transition);
+  white-space: nowrap;
+}
+.modal-body .track-list li:hover .track-hint { opacity: 1; }
+.modal-body .track-list li.loading-track {
+  pointer-events: none; opacity: 0.6;
+}
+.modal-body .track-list li.loading-track::before {
+  content: '⏳'; animation: spin 1s linear infinite; font-size: 0.65rem;
+}
+@keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+/* ─── Mini Audio Player ─── */
+.mini-player {
+  position: fixed; bottom: 28px; right: 28px; z-index: 1500;
+  background: var(--bg-card); border: 1px solid var(--glass-border);
+  border-radius: 50px; padding: 10px 18px 10px 12px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 10px 50px rgba(0,0,0,0.6), var(--glow-purple);
+  transform: translateY(140px); opacity: 0;
+  transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  max-width: 380px;
+}
+.mini-player.active { transform: translateY(0); opacity: 1; }
+.mini-player-cover {
+  width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+}
+.mini-player-cover.spin { animation: coverSpin 8s linear infinite; }
+.mini-player.paused .mini-player-cover.spin { animation-play-state: paused; }
+@keyframes coverSpin { to { transform: rotate(360deg); } }
+.mini-player-cover-fb {
+  width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--purple-600), var(--purple-800));
+  display: flex; align-items: center; justify-content: center; font-size: 1rem;
+}
+.mini-player-info { flex: 1; min-width: 0; }
+.mini-player-info .track-name {
+  font-size: 0.8rem; font-weight: 600; color: var(--text-primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mini-player-info .track-album {
+  font-size: 0.68rem; color: var(--text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
+}
+.mini-player-controls { display: flex; gap: 4px; flex-shrink: 0; }
+.mini-player-btn {
+  width: 34px; height: 34px; border-radius: 50%; border: none;
+  background: rgba(124, 58, 237, 0.2); color: var(--purple-200);
+  cursor: pointer; font-size: 0.75rem; display: flex; align-items: center;
+  justify-content: center; transition: all var(--transition);
+}
+.mini-player-btn:hover { background: rgba(124, 58, 237, 0.45); color: #fff; }
+.mini-player-close-btn {
+  background: transparent; color: var(--text-muted); font-size: 0.65rem;
+}
+.mini-player-close-btn:hover { color: #fff; background: rgba(255,255,255,0.08); }
+
+/* ─── Gallery ─── */
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+.gallery-item {
+  border-radius: var(--radius); overflow: hidden;
+  aspect-ratio: 16/10; position: relative; cursor: pointer;
+  transition: all var(--transition);
+}
+.gallery-item:hover { transform: scale(1.03); box-shadow: var(--glow-purple); }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery-item-fallback {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--purple-800), var(--bg-card));
+  font-size: 2rem; color: var(--purple-400);
+}
+
+/* ─── Stats Banner ─── */
+.stats-banner {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  margin-top: 48px;
+}
+.stat-card {
+  text-align: center; padding: 32px 16px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  transition: all var(--transition);
+}
+.stat-card:hover {
+  border-color: rgba(124, 58, 237, 0.4);
+  box-shadow: 0 8px 40px rgba(124, 58, 237, 0.1);
+}
+.stat-card .num {
+  font-family: 'Orbitron', sans-serif; font-size: 2.2rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--purple-200), var(--purple-500));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+.stat-card .label { color: var(--text-muted); font-size: 0.85rem; }
+
+/* ─── Footer ─── */
+.footer {
+  text-align: center; padding: 48px 32px; border-top: 1px solid rgba(124, 58, 237, 0.1);
+  position: relative; z-index: 1;
+}
+.footer-logo {
+  font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--purple-300), var(--purple-500));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 16px; letter-spacing: 2px;
+}
+.footer-text { color: var(--text-muted); font-size: 0.8rem; }
+.footer-heart { color: var(--purple-400); }
+
+/* ─── Animations on Scroll ─── */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── Floating Purple Orbs ─── */
+.orb {
+  position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+  filter: blur(80px); opacity: 0.15;
+}
+.orb-1 { width: 400px; height: 400px; background: var(--purple-600); top: 10%; left: -10%; animation: orbFloat1 25s ease-in-out infinite; }
+.orb-2 { width: 300px; height: 300px; background: var(--purple-500); bottom: 20%; right: -5%; animation: orbFloat2 30s ease-in-out infinite; }
+.orb-3 { width: 250px; height: 250px; background: var(--purple-400); top: 60%; left: 50%; animation: orbFloat3 20s ease-in-out infinite; }
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(80px, -60px) scale(1.1); }
+  50% { transform: translate(-30px, 40px) scale(0.9); }
+  75% { transform: translate(50px, 20px) scale(1.05); }
+}
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-60px, -80px) scale(1.15); }
+  66% { transform: translate(40px, 50px) scale(0.85); }
+}
+@keyframes orbFloat3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-70px, 30px) scale(1.1); }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+  .bio-grid { grid-template-columns: 1fr; gap: 40px; }
+  .bio-visual { position: static; max-width: 400px; margin: 0 auto; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-banner { grid-template-columns: repeat(2, 1fr); }
+  .albums-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column; position: absolute;
+    top: 100%; left: 0; right: 0;
+    background: rgba(10, 10, 20, 0.95); backdrop-filter: blur(20px);
+    padding: 24px 32px; gap: 16px; border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+  }
+  .menu-toggle { display: block; }
+  .hero { padding: 100px 20px 60px; min-height: auto; }
+  .hero-stats { gap: 24px; }
+  .hero-stat-num { font-size: 1.6rem; }
+  .albums-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stats-banner { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .section { padding: 60px 20px; }
+  .modal { margin: 16px; max-height: 90vh; }
+  .modal-body { padding: 20px; }
+  .mini-player { bottom: 16px; right: 16px; left: 16px; max-width: none; border-radius: 40px; }
+  #cursor-spotlight { display: none; }
+  .cursor-particle { display: none; }
+}
+@media (max-width: 480px) {
+  .albums-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .album-card-info h3 { font-size: 0.8rem; }
+  .album-card-info { padding: 10px; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .hero-name { font-size: 2.4rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor Spotlight -->
+<div id="cursor-spotlight"></div>
+
+<!-- Floating Orbs -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- Starfield Canvas -->
+<canvas id="starfield"></canvas>
+
+<!-- Hidden Audio Element -->
+<audio id="audioPlayer" preload="none"></audio>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">G.E.M.</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#bio">人物介绍</a></li>
+      <li><a href="#albums">音乐专辑</a></li>
+      <li><a href="#gallery">精彩瞬间</a></li>
+      <li><a href="#albums" class="nav-cta">🎵 听音乐</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-eq">
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+    <div class="hero-badge">✦ GET EVERYBODY MOVING ✦</div>
+    <h1 class="hero-name">邓紫棋</h1>
+    <p class="hero-subtitle">G.E.M. GLORIA TANG</p>
+    <p class="hero-tagline">华语乐坛创作天后 · 金曲奖得主 · 首位登上红磡的90后女歌手<br>用音乐传递力量，用歌声感动世界</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">2008</div>
+        <div class="hero-stat-label">出道年份</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">14+</div>
+        <div class="hero-stat-label">音乐专辑</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100+</div>
+        <div class="hero-stat-label">奖项荣誉</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">10B+</div>
+        <div class="hero-stat-label">流媒播放</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator" onclick="document.getElementById('bio').scrollIntoView({behavior:'smooth'})">
+    <span>向下探索</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- Bio Section -->
+<section class="section" id="bio">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label">ABOUT</div>
+      <h2 class="section-title">关于邓紫棋</h2>
+      <p class="section-desc">从上海到香港，从街头到红磡，她用音乐书写了一段传奇</p>
+    </div>
+    <div class="bio-grid">
+      <div class="bio-visual reveal">
+        <div class="bio-img-wrapper">
+          <div class="bio-img-fallback">
+            <div class="gem-icon">G.E.M.</div>
+            <p style="color:var(--purple-300);font-size:0.85rem;">邓紫棋</p>
+          </div>
+        </div>
+      </div>
+      <div class="bio-info">
+        <div class="bio-card reveal">
+          <h3><span class="icon-dot"></span>基本信息</h3>
+          <table class="bio-table">
+            <tr><td>本名</td><td>邓诗颖（Gloria Tang Sze-wing）</td></tr>
+            <tr><td>艺名</td><td>G.E.M.（Get Everybody Moving）</td></tr>
+            <tr><td>出生</td><td>1991年8月16日 · 中国上海</td></tr>
+            <tr><td>星座</td><td>狮子座 ♌</td></tr>
+            <tr><td>语言</td><td>粤语、普通话、英语</td></tr>
+            <tr><td>擅长</td><td>钢琴（英皇八级）、吉他、爵士鼓、词曲创作</td></tr>
+            <tr><td>粉丝</td><td>棋士 · 应援色 紫色 💜</td></tr>
+          </table>
+        </div>
+
+        <div class="bio-card reveal">
+          <h3><span class="icon-dot"></span>成长经历</h3>
+          <p>邓紫棋出生于音乐世家，母亲毕业于上海音乐学院声乐系，外婆是声乐教师，舅父为小提琴家，外公是乐团萨克斯风演奏家。5岁开始尝试作曲填词，13岁完成英国皇家钢琴八级鉴定考试。中学时期曾一年内赢得5个歌唱比赛冠军。</p>
+        </div>
+
+        <div class="bio-card reveal">
+          <h3><span class="icon-dot"></span>职业生涯里程碑</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-year">2006</div>
+              <div class="timeline-text">15岁凭原创歌曲《Sleeping Beauty》赢得歌唱比赛冠军，被评委张丹发掘签约蜂鸟音乐</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2008</div>
+              <div class="timeline-text">16岁发行首张EP《G.E.M.》正式出道，斩获叱咤乐坛生力军女歌手金奖等新人奖项大满贯</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2011</div>
+              <div class="timeline-text">19岁成为首位登上香港红磡体育馆开唱的90后女歌手，连开5场</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2014</div>
+              <div class="timeline-text">参加《我是歌手第二季》，凭《泡沫》爆红全国，获总决赛亚军，全面打开内地市场</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2015</div>
+              <div class="timeline-text">登上央视春晚弹唱《多远都要在一起》；发行全创作专辑《新的心跳》</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2019</div>
+              <div class="timeline-text">与蜂鸟音乐解约，自立门户成立邓紫棋工作室；发行《摩天动物园》获金曲奖评审团奖</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2022</div>
+              <div class="timeline-text">发行《启示录》，以14集音乐连续剧形式发布MV，开创华语音乐影像新范式</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">NOW</div>
+              <div class="timeline-text">「I AM GLORIA」世界巡回演唱会正在全球各地火热进行中，不断刷新票房纪录</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-banner reveal">
+      <div class="stat-card">
+        <div class="num">16</div>
+        <div class="label">岁出道</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">19</div>
+        <div class="label">岁登红磡</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">24</div>
+        <div class="label">岁入围金曲奖</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">28</div>
+        <div class="label">岁自立门户</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Albums Section -->
+<section class="section" id="albums">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label">DISCOGRAPHY</div>
+      <h2 class="section-title">音乐作品</h2>
+      <p class="section-desc">点击专辑卡片查看详情 · 点击曲目即可试听</p>
+    </div>
+    <div class="albums-grid" id="albumsGrid">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="section" id="gallery">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label">GALLERY</div>
+      <h2 class="section-title">精彩瞬间</h2>
+      <p class="section-desc">舞台上的G.E.M.，光芒万丈</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <div class="gallery-item-fallback">🎤</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-fallback">🎹</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-fallback">💜</div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:16px;color:var(--text-muted);font-size:0.8rem;">
+      图片来源：Wikimedia Commons · 更多精彩请关注 G.E.M. 官方社交媒体
+    </p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-logo">G.E.M.</div>
+  <p class="footer-text">
+    Made with <span class="footer-heart">💜</span> for 棋士们 · Get Everybody Moving<br>
+    本网站为粉丝应援作品，图片版权归原作者所有
+  </p>
+</footer>
+
+<!-- Album Detail Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <img class="modal-header-img" id="modalImg" src="" alt="">
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Mini Audio Player -->
+<div class="mini-player" id="miniPlayer">
+  <div class="mini-player-cover-fb" id="miniCover">🎵</div>
+  <div class="mini-player-info">
+    <div class="track-name" id="miniTrackName">未在播放</div>
+    <div class="track-album" id="miniAlbumName">点击曲目开始试听</div>
+  </div>
+  <div class="mini-player-controls">
+    <button class="mini-player-btn" id="miniPlayBtn" title="播放/暂停">▶</button>
+    <button class="mini-player-btn mini-player-close-btn" id="miniCloseBtn" title="关闭">✕</button>
+  </div>
+</div>
+
+<script>
+// ─── Album Data ───
+const albums = [
+  {
+    id: 'gem-ep', file: 'G.E.M..jpg', title: 'G.E.M.', titleCN: '首张同名EP', year: '2008', type: 'EP',
+    desc: '2008年10月15日，16岁的邓紫棋发行首张个人同名EP《G.E.M.》，正式以歌手身份出道。由雷颂德担任制作人，收录3首粤语歌和2首国语歌。',
+    descFull: '这张EP由蜂鸟音乐/丰华唱片发行，收录了《等一个他》《Where Did U Go》《回忆的沙漏》《爱现在的我》《睡公主》5首歌曲。其中《Where Did U Go》成为香港电台冠军歌，令邓紫棋以16岁之龄打破纪录，成为最年轻获得香港四大电子传媒冠军歌的独唱女歌手。《睡公主》则为邓紫棋13岁时暗恋学长而创作的英文歌《Sleeping Beauty》的中文版。这张EP为她赢得了叱咤乐坛生力军女歌手金奖、劲歌金曲最受欢迎女新人金奖、十大中文金曲最有前途新人银奖、IFPI最畅销本地女新人等多项大奖，实现了新人奖项大满贯。',
+    tracks: ['等一个他', 'Where Did U Go', '回忆的沙漏（国语）', '爱现在的我（国语）', '睡公主'],
+    highlight: '出道即横扫四大颁奖礼新人奖项大满贯'
+  },
+  {
+    id: '18', file: '18....jpg', title: '18...', titleCN: '首张个人大碟', year: '2009', type: '录音室专辑',
+    desc: '2009年10月27日发行的首张个人大碟《18...》，记录了她18岁的青春与成长。专辑远赴洛杉矶录音、日本拍MV，融合R&B、流行摇滚等多种曲风。',
+    descFull: '《18...》是邓紫棋的首张完整录音室专辑，香港版收录12首歌曲，包括大热经典《A.I.N.Y.（爱你）》《All About U》《Game Over》《想讲你知》《Mascara（烟熏妆）》《我不懂爱》《塞纳河》《意式恋爱》《G.E.M.（Get Everybody Moving）》《18》等。其中《A.I.N.Y.》由邓紫棋亲自填词作曲，以分手后的思念为主题，传唱度极高；《All About U》《Game Over》《A.I.N.Y.》均登上香港电台流行榜冠军。专辑夺得年度唱片销量冠军，邓紫棋首次在九龙湾国际展贸中心举办3场个人演唱会，门票全部售罄。',
+    tracks: ['All About U', 'Game Over', '想讲你知', 'A.I.N.Y.（爱你）', 'Mascara（烟熏妆）', '我不懂爱', '塞纳河', '意式恋爱', 'G.E.M.（Get Everybody Moving）', '18', 'Where Did You Go 2.0 (Remix)', 'Mascara (Glossy Version)'],
+    highlight: '年度唱片销量冠军，三首电台冠军歌'
+  },
+  {
+    id: 'my-secret', file: 'My Secret.jpg', title: 'My Secret', titleCN: '我的秘密', year: '2010', type: '录音室专辑',
+    desc: '2010年10月28日发行的第二张专辑《My Secret》，邓紫棋参与全碟填词，其中6首包办词曲创作，展现了她在R&B、灵魂乐和摇滚抒情上的全面实力。',
+    descFull: '《My Secret》由Lupo Groinig负责全碟编曲，共收录10首歌曲：《One Button》《Good to be Bad》《Get Over You》《美好的旧时光 In My Heart》《寂寞星球的玫瑰 The Rose》《The Voice Within》《我的秘密 MySecret》《末日 The End》《Twinkle II》《Say it Loud》。专辑延续了她的流行R&B风格，同时融入更多电子与灵魂乐元素。《我的秘密》成为大热单曲，风靡全港。凭借稳定高质的音乐输出，邓紫棋在香港乐坛的地位日益稳固。',
+    tracks: ['One Button', 'Good to be Bad', 'Get Over You', '美好的旧时光 In My Heart', '寂寞星球的玫瑰 The Rose', 'The Voice Within', '我的秘密 MySecret', '末日 The End', 'Twinkle II', 'Say it Loud'],
+    highlight: '全碟填词 + 6首包办词曲，金曲《我的秘密》风靡全港'
+  },
+  {
+    id: 'ainy', file: 'A.I.N.Y. 爱你.jpg', title: 'A.I.N.Y. 爱你', titleCN: '经典单曲', year: '2009', type: '单曲',
+    desc: '《A.I.N.Y.（爱你）》是邓紫棋最具代表性的歌曲之一，最早收录在《18...》专辑中，后单独发行，以其深情的演绎和高难度的演唱技巧成为她的标志性作品。',
+    descFull: '《A.I.N.Y.》由邓紫棋亲自填词作曲，以分手后的思念与不舍为主题，"Although I Need You"的副歌令人心碎。这首歌充分展现了她宽广的音域和强大的情感表现力。在《我是歌手》等舞台上的重新演绎，更让这首歌获得了全国观众的喜爱。至今仍是KTV和演唱会上粉丝必点的经典曲目。',
+    tracks: ['A.I.N.Y.（爱你）', 'A.I.N.Y.（爱你）[Demo]', 'A.I.N.Y.（爱你）[Live]'],
+    highlight: '传唱度最高的分手情歌之一'
+  },
+  {
+    id: 'xposed', file: 'Xposed.jpg', title: 'Xposed', titleCN: '曝光', year: '2012', type: '录音室专辑',
+    desc: '2012年7月5日发行的第四张专辑《Xposed》，是邓紫棋音乐风格的一次重要突破。专辑让21岁的她入围第24届台湾金曲奖最佳国语女歌手奖，成为该奖项史上最年轻的入围者。',
+    descFull: '《Xposed》共收录10首歌曲，邓紫棋包揽全部作词，参与6首作曲。曲目包括：《What Have U Done》《下一秒（我们就要死掉）》《Someday I\'ll Fly》《泡沫》《潜意式的残酷》《Oh Boy》《After Tonight》《失真》《奇迹》《不存在的存在》。专辑在美国旧金山完成混音，风格涵盖摇滚、电音、舞曲等。其中《泡沫》由邓紫棋包办词曲，2014年她在《我是歌手》上演唱后全网爆红，成为现象级金曲。专辑夺得2012年度IFPI香港唱片销量大奖全年最高销量国语唱片及全年最高销量本地女歌手。',
+    tracks: ['What Have U Done', '下一秒（我们就要死掉）', 'Someday I\'ll Fly', '泡沫', '潜意式的残酷', 'Oh Boy', 'After Tonight', '失真', '奇迹', '不存在的存在'],
+    highlight: '金曲奖最佳国语女歌手最年轻入围者，IFPI销量冠军'
+  },
+  {
+    id: 'best-of', file: 'The Best of G.E.M. 2008-2012.jpg', title: 'The Best of 2008-2012', titleCN: '精选集', year: '2013', type: '精选集',
+    desc: '2013年发行的首张精选集，双CD收录26首歌曲，涵盖2008-2012年出道五年间的经典作品，并在奥地利压制，是对她音乐生涯第一阶段的完美总结。',
+    descFull: '这张精选集第二版（限量加印版）以双CD形式收录26首歌曲。CD1包含：《A.I.N.Y.》《Someday I\'ll Fly》《All About U》《泡沫》《美好的旧时光 In My Heart》《睡公主》《情人（Live）》《回忆的沙漏》《寂寞星球的玫瑰》《Mascara》《G.E.M.》《Where Did U Go 2.0 (Remix)》《你把我灌醉》。CD2包含：《Where Did U Go》《Get Over You》《Good to be Bad》《What Have U Done》《想讲你知》《我的秘密》《奇迹》《塞纳河》《Oh Boy》《Twinkle II》《18》《A.I.N.Y.（Live Piano Version）》《奇迹（Acoustic Mix）》。其中《情人（Live）》和《A.I.N.Y.（Live Piano Version）》为首次发行。',
+    tracks: ['A.I.N.Y.', 'Someday I\'ll Fly', 'All About U', '泡沫', '美好的旧时光 In My Heart', '睡公主', '情人 (Live)', '回忆的沙漏', '寂寞星球的玫瑰', 'Mascara', 'G.E.M.', 'Where Did U Go 2.0 (Remix)', '你把我灌醉', 'Where Did U Go', 'Get Over You', 'Good to be Bad', 'What Have U Done', '想讲你知', '我的秘密', '奇迹', '塞纳河', 'Oh Boy', 'Twinkle II', '18', 'A.I.N.Y. (Live Piano Version)', '奇迹 (Acoustic Mix)'],
+    highlight: '双CD共26首精选 + 2首首度发行Live版'
+  },
+  {
+    id: 'heartbeat', file: '新的心跳.jpg', title: '新的心跳', titleCN: '全创作专辑', year: '2015', type: '录音室专辑',
+    desc: '2015年11月6日发行的《新的心跳》，是邓紫棋首张全词曲创作国语专辑，也是她出道以来首张视听专辑——所有MV在实体上市前便已在网络平台免费上线。',
+    descFull: '《新的心跳》标志着邓紫棋从歌手到全创作音乐人的华丽蜕变。10首歌曲全部由她本人作词作曲、Lupo Groinig监制，包括：《多远都要在一起》《再见》《新的心跳》《来自天堂的魔鬼》《盲点》《单行的轨道》《一路逆风》《于是》《瞬间》《查克靠近》。专辑融合流行、摇滚、电子等多种曲风。《多远都要在一起》登上2015年央视春晚；《来自天堂的魔鬼》以独特视角探讨人性，成为短视频平台爆款；《再见》是KTV热门点唱歌曲。专辑在全亚洲同步发行，还推出了限量黑胶版本。',
+    tracks: ['多远都要在一起', '再见', '新的心跳', '来自天堂的魔鬼', '盲点', '单行的轨道', '一路逆风', '于是', '瞬间', '查克靠近'],
+    highlight: '首张全词曲创作 + 视听专辑，央视春晚献唱'
+  },
+  {
+    id: '25looks', file: '25LOOKS.jpg', title: '25 LOOKS', titleCN: '写真音乐EP', year: '2016', type: 'EP / 写真集',
+    desc: '2016年发行的《25LOOKS》是一张写真音乐EP，记录了25岁的邓紫棋25个创意造型，由英国摄影师Charlotte Rutherford掌镜，在伦敦和洛杉矶取景。',
+    descFull: '《25LOOKS》包含一本超过70版的精美写真集和一张音乐EP，收录4首大热歌曲的Remix版本：《再见 (Club Remix)》《多远都要在一起 (Dub Mix)》《泡沫 (PÀO MÒ Remix)》《来自天堂的魔鬼 (Remix)》。写真由国际知名摄影师Charlotte Rutherford拍摄，展现了25岁的邓紫棋多元化的时尚面貌。限量发行，极具收藏价值。',
+    tracks: ['再见 (Club Remix)', '多远都要在一起 (Dub Mix)', '泡沫 (PÀO MÒ Remix)', '来自天堂的魔鬼 (Remix)'],
+    highlight: '25个创意造型 × 4首Remix，限量珍藏'
+  },
+  {
+    id: 'city-zoo', file: '摩天动物园.jpg', title: '摩天动物园', titleCN: 'City Zoo', year: '2019', type: '录音室专辑',
+    desc: '2019年12月27日发行的《摩天动物园》，是邓紫棋自立门户后首张专辑。全碟词曲包揽并首次担任制作人，以动物隐喻批判社会现象，获第31届金曲奖评审团奖。',
+    descFull: '《摩天动物园》是邓紫棋经历与蜂鸟音乐解约风波后，以全新独立姿态交出的作品。耗时约7-8个月制作，收录13首歌曲：《摩天动物园》《Fly Away》《透明》《很久以后》《Walk on Water》《萤火》《灰狼》《差不多姑娘》《好想好想你》《别勉强 (feat. 周兴哲)》《多美丽》《句号》《依然睡公主》。其中《句号》讲述与前公司的告别，引起广泛共鸣；《差不多姑娘》为《差不多先生》的女性回应版。《Fly Away》《Walk on Water》则展现了她对社会现象的深刻洞察。专辑获第31届金曲奖评审团奖，由评审团一致推荐，肯定了她的艺术成就与思想深度。',
+    tracks: ['摩天动物园', 'Fly Away', '透明', '很久以后', 'Walk on Water', '萤火', '灰狼', '差不多姑娘', '好想好想你', '别勉强 (feat. 周兴哲)', '多美丽', '句号', '依然睡公主'],
+    highlight: '第31届金曲奖评审团奖，全碟词曲+制作'
+  },
+  {
+    id: 'revelation', file: '启示录.jpg', title: '启示录', titleCN: 'REVELATION', year: '2022', type: '录音室专辑',
+    desc: '2022年发行的《启示录》，是邓紫棋历时三年打造的史诗级概念专辑。14首歌曲 + 14集音乐连续剧MV，以"致天堂的信"与"天堂的回信"构建完整的视听宇宙。',
+    descFull: '《启示录》以双CD形式发行，分为"致天堂的信"和"天堂的回信"两部分。CD1（致天堂的信）：《少年与海》《HELL》《只有我和你的地方》《你不是第一个离开的人》《不想回家》《冰河时代》《受难曲》。CD2（天堂的回信）：《GLORIA》《老人与海》《FIND YOU》《离心力》《让世界暂停一分钟》《夜的尽头》《天空没有极限》。邓紫棋包办全部词曲，并为14首歌各拍摄一支MV，串联成完整的音乐连续剧，饰演"GLORIA"和"秋"等角色。专辑融合管弦乐、电子、福音等元素，获亚洲流行音乐大奖"年度最佳专辑奖"。',
+    tracks: ['少年与海', 'HELL', '只有我和你的地方', '你不是第一个离开的人', '不想回家', '冰河时代', '受难曲', 'GLORIA', '老人与海', 'FIND YOU', '离心力', '让世界暂停一分钟', '夜的尽头', '天空没有极限'],
+    highlight: '14首歌 + 14集音乐连续剧MV，亚洲流行音乐大奖年度最佳专辑'
+  },
+  {
+    id: 'revelacion', file: 'Revelación.jpg', title: 'Revelación', titleCN: '西语专辑', year: '2023', type: '录音室专辑',
+    desc: '2023年7月10日发行的《Revelación》，是邓紫棋的首张全西班牙语专辑（《启示录》西语版）。她仅用5个月自学西班牙语完成全部歌词创作与录制，成为首位发行全西语专辑的华人歌手。',
+    descFull: '《Revelación》的创作契机源自南美听众对歌曲《Gloria》西语翻唱的热烈反响。邓紫棋在5个月内通过自学和翻译工具完成了14首歌的西语填词与录制。CD1（致天堂的信）：《El Joven y El Mar》《Hell》《Me & You》《El Hombre que Ríe》《One More Night》《La Edad de Hielo》《Pasión》。CD2（天堂的回信）：《Gloria》《El Viejo y El Mar》《Find You》《Fuerza Centrífuga》《Un Momento》《Yo Soy Eterno》《Mira Hacia El Cielo》。这张专辑展现了邓紫棋的语言天赋和征服国际市场的野心。',
+    tracks: ['El Joven y El Mar', 'Hell', 'Me & You', 'El Hombre que Ríe', 'One More Night', 'La Edad de Hielo', 'Pasión', 'Gloria', 'El Viejo y El Mar', 'Find You', 'Fuerza Centrífuga', 'Un Momento', 'Yo Soy Eterno', 'Mira Hacia El Cielo'],
+    highlight: '首位发行全西语专辑的华人歌手'
+  },
+  {
+    id: 'time', file: 'T.I.M.E..jpg', title: 'T.I.M.E.', titleCN: '焕新计划EP', year: '2023', type: 'EP',
+    desc: '2023年11月26日发行的《T.I.M.E.》，是邓紫棋"2023焕新计划"的作品。EP以翻唱/改编经典歌曲为主题，以她的方式致敬华语乐坛的经典之作。',
+    descFull: '《T.I.M.E.》共收录6首歌曲，均为经典翻唱或改编：《情人》（Beyond）、《唯一》（告五人）、《李香兰》（张学友）、《11》（改编词曲）、《你成为了谁的幸福》（改编自欧阳娜娜《The Best For You》）、《海阔天空》（Beyond）。EP展现了她对经典的敬意与重新诠释的能力，用邓紫棋式的演绎赋予这些歌曲全新的生命力。《海阔天空》和《情人》的粤语演绎尤其令人动容。',
+    tracks: ['情人 (原唱: Beyond)', '唯一 (原唱: 告五人)', '李香兰 (原唱: 张学友)', '11', '你成为了谁的幸福', '海阔天空 (原唱: Beyond)'],
+    highlight: '致敬华语经典，全新改编演绎6首金曲'
+  },
+  {
+    id: 'i-am-gloria', file: 'I AM GLORIA.jpg', title: 'I AM GLORIA', titleCN: '重生版精选', year: '2025', type: '重录专辑',
+    desc: '2025年6月12日发行的《I AM GLORIA》是邓紫棋首张重录精选专辑。因与前经纪公司长达六年多的版权纠纷，她决定以"G.E.M.重生版"重新录制经典旧作——"一个死而复活、失而复得的故事"。',
+    descFull: '《I AM GLORIA》由G Nation/索尼音乐发行，邓紫棋与刘卓共同担任制作人，收录12首重录经典：《我的秘密》《Where Did U Go》《A.I.N.Y. 爱你》《泡沫》《回忆的沙漏》《红蔷薇白玫瑰》《画》《光年之外》《睡公主》《天空没有极限（粤）》，以及Bonus曲目《后会无期》《喜欢你》。邓紫棋透露自己已超过六年没有收到旧歌版税，因此亲手重录这些"被夺走的孩子"。同名世界巡回演唱会于2023年底启动，舞台融合权杖意象、机械巨狮、宝石延伸台、大型激光矩阵等震撼视觉效果，截至2025年票房位列全球女歌手单轮巡演第4名，创造华语女歌手新纪录。',
+    tracks: ['我的秘密 (G.E.M.重生版)', 'Where Did U Go (G.E.M.重生版)', 'A.I.N.Y. 爱你 (G.E.M.重生版)', '泡沫 (G.E.M.重生版)', '回忆的沙漏 (G.E.M.重生版)', '红蔷薇白玫瑰 (G.E.M.重生版)', '画 (G.E.M.重生版)', '光年之外 (G.E.M.重生版)', '睡公主 (G.E.M.重生版)', '天空没有极限 (粤)', '后会无期 (G.E.M.重生版) [Bonus]', '喜欢你 (G.E.M.重生版) [Bonus]'],
+    highlight: '重录经典夺回版权，全球女歌手单轮巡演票房第4名'
+  },
+  {
+    id: 'minions', file: '小黄人大眼萌：神偷奶爸前传 电影原声专辑.jpg', title: '小黄人大眼萌', titleCN: 'Minions Soundtrack', year: '2022', type: '电影原声',
+    desc: '邓紫棋为《小黄人大眼萌：神偷奶爸前传》电影原声专辑献唱歌曲《Bang Bang》，成为首位参与该系列原声的华语歌手。',
+    descFull: '2022年，邓紫棋受邀为好莱坞动画大片《小黄人大眼萌：神偷奶爸前传》（Minions: The Rise of Gru）献唱原声歌曲《Bang Bang》。这是邓紫棋首次参与好莱坞电影原声制作，也是该系列电影原声中首次出现华语歌手的身影。歌曲融合了流行与复古元素，邓紫棋以极具爆发力的嗓音完美演绎，再次证明了她的国际级演唱实力。',
+    tracks: ['Bang Bang'],
+    highlight: '首位参与小黄人系列原声的华语歌手'
+  }
+];
+
+// ─── State ───
+let currentTrackLi = null;
+let currentAlbum = null;
+
+// ─── Render Albums ───
+const grid = document.getElementById('albumsGrid');
+albums.forEach((album, i) => {
+  const card = document.createElement('div');
+  card.className = 'album-card reveal';
+  card.style.transitionDelay = (i * 0.05) + 's';
+  card.innerHTML = `
+    <div class="album-card-img-wrap">
+      <img class="album-card-img" src="${album.file}" alt="${album.title}" loading="lazy"
+           onerror="this.parentElement.innerHTML='<div class=\\'gallery-item-fallback\\' style=\\'aspect-ratio:1\\'>🎵</div>'">
+      <div class="album-card-overlay"><span>🔍 查看详情</span></div>
+    </div>
+    <div class="album-card-info">
+      <h3 title="${album.title} - ${album.titleCN}">${album.title}</h3>
+      <div class="year">${album.year}</div>
+      <div class="type-tag">${album.type}</div>
+    </div>
+  `;
+  card.addEventListener('click', () => openModal(album));
+  grid.appendChild(card);
+});
+
+// ─── Modal ───
+const modalOverlay = document.getElementById('modalOverlay');
+const modalBody = document.getElementById('modalBody');
+const modalImg = document.getElementById('modalImg');
+const modalClose = document.getElementById('modalClose');
+
+function openModal(album) {
+  currentAlbum = album;
+  modalImg.src = album.file;
+  modalImg.onerror = function() { this.style.display = 'none'; };
+  modalImg.style.display = 'block';
+
+  // Build track list with data attributes for click-to-play
+  const trackItems = album.tracks.map(t => {
+    const safeTrack = t.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    return `<li data-track="${safeTrack}" data-album="${album.title.replace(/'/g, "\\'").replace(/"/g, '&quot;')}" onclick="playTrack(this, '${safeTrack}', '${album.title.replace(/'/g, "\\'").replace(/"/g, '&quot;')}')"><span style="flex:1">${t}</span><span class="track-hint">点击试听 ▶</span></li>`;
+  }).join('');
+
+  modalBody.innerHTML = `
+    <h2>${album.title}</h2>
+    <div class="modal-year">${album.year} · ${album.type} · ${album.titleCN}</div>
+    <p class="modal-desc">${album.descFull}</p>
+    <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:16px 20px;margin-bottom:20px;">
+      <span style="color:var(--purple-200);font-weight:600;">🏆 亮点：</span>
+      <span style="color:var(--text-secondary);">${album.highlight}</span>
+    </div>
+    <h4 style="color:var(--purple-200);margin-bottom:12px;font-size:1rem;">📀 曲目列表 <span style="font-weight:400;font-size:0.75rem;color:var(--text-muted);">— 点击歌曲试听</span></h4>
+    <ul class="track-list">
+      ${trackItems}
+    </ul>
+  `;
+  modalOverlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  modalOverlay.classList.remove('active');
+  document.body.style.overflow = '';
+  // Don't stop music when closing modal
+}
+modalClose.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', (e) => {
+  if (e.target === modalOverlay) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modalOverlay.classList.contains('active')) closeModal();
+});
+
+// ─── Audio Player ───
+const audioPlayer = document.getElementById('audioPlayer');
+const miniPlayer = document.getElementById('miniPlayer');
+const miniCover = document.getElementById('miniCover');
+const miniTrackName = document.getElementById('miniTrackName');
+const miniAlbumName = document.getElementById('miniAlbumName');
+const miniPlayBtn = document.getElementById('miniPlayBtn');
+const miniCloseBtn = document.getElementById('miniCloseBtn');
+
+audioPlayer.addEventListener('play', () => {
+  miniPlayer.classList.add('active');
+  miniPlayer.classList.remove('paused');
+  miniPlayBtn.textContent = '⏸';
+});
+
+audioPlayer.addEventListener('pause', () => {
+  miniPlayer.classList.add('paused');
+  miniPlayBtn.textContent = '▶';
+});
+
+audioPlayer.addEventListener('ended', () => {
+  miniPlayer.classList.add('paused');
+  miniPlayBtn.textContent = '▶';
+  if (currentTrackLi) currentTrackLi.classList.remove('playing');
+});
+
+audioPlayer.addEventListener('error', () => {
+  miniPlayer.classList.add('paused');
+  miniPlayBtn.textContent = '▶';
+  if (currentTrackLi) {
+    currentTrackLi.classList.remove('playing');
+  }
+  miniTrackName.textContent = '播放失败，请重试';
+});
+
+miniPlayBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (audioPlayer.paused && audioPlayer.src) {
+    audioPlayer.play().catch(() => {});
+  } else if (!audioPlayer.paused) {
+    audioPlayer.pause();
+  }
+});
+
+miniCloseBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  audioPlayer.pause();
+  audioPlayer.src = '';
+  miniPlayer.classList.remove('active', 'paused');
+  if (currentTrackLi) {
+    currentTrackLi.classList.remove('playing');
+    currentTrackLi = null;
+  }
+});
+
+// ─── Play Track via iTunes API ───
+async function playTrack(liElement, trackName, albumName) {
+  // Remove playing state from previous track
+  if (currentTrackLi && currentTrackLi !== liElement) {
+    currentTrackLi.classList.remove('playing');
+  }
+
+  // If clicking already-playing track, toggle pause
+  if (currentTrackLi === liElement && audioPlayer.src) {
+    if (audioPlayer.paused) {
+      audioPlayer.play().catch(() => {});
+      liElement.classList.add('playing');
+      miniPlayer.classList.remove('paused');
+    } else {
+      audioPlayer.pause();
+      liElement.classList.remove('playing');
+    }
+    return;
+  }
+
+  // Set loading state
+  liElement.classList.add('loading-track');
+  const hintEl = liElement.querySelector('.track-hint');
+  if (hintEl) hintEl.textContent = '搜索中...';
+
+  // Update mini player info
+  miniTrackName.textContent = trackName;
+  miniAlbumName.textContent = albumName;
+  miniCover.textContent = '🔍';
+
+  try {
+    // Search iTunes API for the song
+    const query = encodeURIComponent(`G.E.M. 邓紫棋 ${trackName.replace(/\(.*?\)/g, '').trim()}`);
+    const url = `https://itunes.apple.com/search?term=${query}&country=cn&media=music&limit=3`;
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if (data.results && data.results.length > 0) {
+      // Try to find a result with a previewUrl
+      let bestResult = null;
+      for (const r of data.results) {
+        if (r.previewUrl) {
+          bestResult = r;
+          break;
+        }
+      }
+
+      if (bestResult && bestResult.previewUrl) {
+        audioPlayer.src = bestResult.previewUrl;
+        audioPlayer.load();
+
+        // Update mini player
+        miniTrackName.textContent = bestResult.trackName || trackName;
+        miniAlbumName.textContent = bestResult.collectionName || albumName;
+
+        if (bestResult.artworkUrl100) {
+          const img = document.createElement('img');
+          img.src = bestResult.artworkUrl100;
+          img.className = 'mini-player-cover spin';
+          miniCover.innerHTML = '';
+          miniCover.appendChild(img);
+        } else {
+          miniCover.innerHTML = '🎵';
+        }
+
+        await audioPlayer.play();
+        currentTrackLi = liElement;
+        liElement.classList.remove('loading-track');
+        liElement.classList.add('playing');
+        if (hintEl) hintEl.textContent = '正在播放 ♪';
+        miniPlayer.classList.remove('paused');
+      } else {
+        throw new Error('No preview available');
+      }
+    } else {
+      throw new Error('No results');
+    }
+  } catch (err) {
+    console.log('iTunes search fallback for:', trackName);
+    liElement.classList.remove('loading-track');
+
+    // Fallback: try a broader search
+    try {
+      const fallbackQuery = encodeURIComponent(`邓紫棋 ${trackName.replace(/\(.*?\)/g, '').split(' ')[0]}`);
+      const fbUrl = `https://itunes.apple.com/search?term=${fallbackQuery}&country=cn&media=music&limit=3`;
+      const fbResp = await fetch(fbUrl);
+      const fbData = await fbResp.json();
+
+      if (fbData.results && fbData.results.length > 0) {
+        const best = fbData.results.find(r => r.previewUrl) || fbData.results[0];
+        if (best.previewUrl) {
+          audioPlayer.src = best.previewUrl;
+          audioPlayer.load();
+          miniTrackName.textContent = best.trackName || trackName;
+          miniAlbumName.textContent = best.collectionName || albumName;
+          if (best.artworkUrl100) {
+            const img = document.createElement('img');
+            img.src = best.artworkUrl100;
+            img.className = 'mini-player-cover spin';
+            miniCover.innerHTML = '';
+            miniCover.appendChild(img);
+          }
+          await audioPlayer.play();
+          currentTrackLi = liElement;
+          liElement.classList.add('playing');
+          if (hintEl) hintEl.textContent = '正在播放 ♪';
+          miniPlayer.classList.remove('paused');
+          return;
+        }
+      }
+    } catch (e2) { /* silent */ }
+
+    // All attempts failed
+    if (hintEl) hintEl.textContent = '暂无音源';
+    miniTrackName.textContent = '暂无音源：' + trackName;
+    miniAlbumName.textContent = '请尝试其他歌曲';
+    miniCover.innerHTML = '😔';
+
+    // Flash to show error then reset
+    liElement.style.background = 'rgba(239, 68, 68, 0.1)';
+    setTimeout(() => {
+      liElement.style.background = '';
+      if (hintEl) hintEl.textContent = '点击试听 ▶';
+    }, 1500);
+  }
+}
+
+// ─── Scroll Reveal ───
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ─── Nav Scroll Effect ───
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  navEl.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ─── Mobile Menu ───
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+// ─── Starfield ───
+const canvas = document.getElementById('starfield');
+const ctx = canvas.getContext('2d');
+let stars = [];
+let w, h;
+
+function resizeCanvas() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', () => {
+  resizeCanvas();
+  initStars();
+});
+
+function initStars() {
+  stars = [];
+  const count = Math.floor((w * h) / 3500);
+  for (let i = 0; i < count; i++) {
+    stars.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.5 + 0.5,
+      a: Math.random(),
+      speed: Math.random() * 0.008 + 0.002,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+}
+initStars();
+
+function drawStars() {
+  ctx.clearRect(0, 0, w, h);
+  stars.forEach(s => {
+    s.a += s.speed;
+    const alpha = 0.3 + Math.sin(s.a + s.phase) * 0.4;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(180, 160, 255, ${Math.max(0.05, alpha)})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// ─── Cursor Spotlight ───
+const spotlight = document.getElementById('cursor-spotlight');
+let mouseX = -500, mouseY = -500;
+let targetX = -500, targetY = -500;
+
+document.addEventListener('mousemove', (e) => {
+  targetX = e.clientX;
+  targetY = e.clientY;
+
+  // Highlight interactive elements
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  if (el && (el.tagName === 'A' || el.tagName === 'BUTTON' || el.tagName === 'LI' ||
+      el.closest('.album-card') || el.classList.contains('track-list') ||
+      el.closest('.modal-close') || el.closest('.mini-player-btn'))) {
+    spotlight.classList.add('on-interactive');
+  } else {
+    spotlight.classList.remove('on-interactive');
+  }
+
+  // Spawn trail particle (throttled)
+  if (Math.random() < 0.35) {
+    spawnParticle(e.clientX, e.clientY);
+  }
+});
+
+// Smooth spotlight follow using requestAnimationFrame
+function updateSpotlight() {
+  mouseX += (targetX - mouseX) * 0.08;
+  mouseY += (targetY - mouseY) * 0.08;
+  spotlight.style.left = mouseX + 'px';
+  spotlight.style.top = mouseY + 'px';
+  requestAnimationFrame(updateSpotlight);
+}
+updateSpotlight();
+
+// ─── Cursor Trail Particles ───
+function spawnParticle(x, y) {
+  const particle = document.createElement('div');
+  particle.className = 'cursor-particle';
+  const size = Math.random() * 4 + 2;
+  const angle = Math.random() * Math.PI * 2;
+  const distance = Math.random() * 30 + 10;
+  particle.style.width = size + 'px';
+  particle.style.height = size + 'px';
+  particle.style.left = x + 'px';
+  particle.style.top = y + 'px';
+  particle.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
+  particle.style.setProperty('--dy', Math.sin(angle) * distance + 'px');
+  document.body.appendChild(particle);
+  particle.addEventListener('animationend', () => particle.remove());
+}
+
+// ─── Orb Float (keeps original animation, no mouse override) ───
+// Orbs are CSS-animated; spotlight replaces the old mouse-parallax effect
+
+console.log('💜 G.E.M. 邓紫棋 · 棋士应援站 · Get Everybody Moving 💜');
+console.log('🎵 点击专辑弹窗中的曲目即可试听（数据来源：Apple Music 预览）');
+</script>
+</body>
+</html>
